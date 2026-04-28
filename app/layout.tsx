@@ -31,6 +31,7 @@ export const metadata: Metadata = {
   keywords: 'regex generator, regex builder, regex tester, convert text to regex',
   metadataBase: new URL( 'https://regex-whisperer.vercel.app' ),
   alternates: { canonical: '/' },
+  verification: { google: '6s1zvqQYarzATN68TYLQqk3G5xtx7d1tt7gGzm4aWzE' },
   openGraph: {
     title: 'Regex Generator from Text (Free) – AI Regex Builder & Tester Online',
     description:
@@ -111,6 +112,13 @@ export default function RootLayout( { children }: Readonly<{ children: React.Rea
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify( breadcrumbSchema ) }}
         />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-L1CDLK4LMG"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L1CDLK4LMG');`}
+        </Script>
       </head>
       <body className="min-h-screen overflow-x-hidden flex flex-col" style={{ fontFamily: 'var(--font-jetbrains, monospace)' }}>
         <div className="max-w-300 mx-auto w-full px-3 sm:px-4 pt-4">
