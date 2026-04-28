@@ -1,26 +1,281 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   1. CSS custom properties — single source of truth for all
+      theme-dependent colors. Works with any CSS rule or
+      inline style using var(--bg), var(--surface), etc.
+───────────────────────────────────────────────────────────── */
+
+/* Light mode defaults */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f0f5fb;
+  --surface: #ffffff;
+  --surface2: #e8eff8;
+  --border: #cfdaea;
+  --border2: #b8cad8;
+  --text: #0f1c2a;
+  --muted: #4e6880;
+  --muted2: #9ab0c0;
+
+  --neon: #00b8cc;
+  --amethyst: #7c6af7;
+  --mint: #00b866;
+  --coral: #ff4d6a;
+
+  --scanline-opacity: rgba(0, 0, 0, 0.015);
+  --grid-opacity: rgba(0, 100, 180, 0.04);
+
+  /* Token colors — saturated, readable on light backgrounds */
+  --token-anchor: #be185d;
+  --token-group: #7c3aed;
+  --token-class: #0369a1;
+  --token-quant: #b45309;
+  --token-literal: #15803d;
+  --token-special: #c2410c;
+  --token-flag: #4338ca;
+
+  /* Code preview syntax tokens — light theme */
+  --code-bg: #f8fafc;
+  --code-fg: #0f1c2a;
+  --code-border: #cbd5e1;
+  --code-shadow: 0 4px 14px -8px rgba(124, 106, 247, 0.25);
+  --code-kw: #7c3aed;
+  --code-str: #15803d;
+  --code-cmt: #64748b;
+  --code-num: #b45309;
+  --code-fn: #2563eb;
+  --code-typ: #0369a1;
+  --code-re: #c2410c;
+  --code-pun: #475569;
+  --code-op: #be185d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* OS prefers dark */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #080c10;
+    --surface: #0e1318;
+    --surface2: #141b22;
+    --border: #1e2a35;
+    --border2: #253040;
+    --text: #e2eaf2;
+    --muted: #8aa3b8;
+    --muted2: #5a7080;
+
+    --neon: #00e5ff;
+    --mint: #00ff9d;
+
+    --scanline-opacity: rgba(0, 0, 0, 0.03);
+    --grid-opacity: rgba(0, 229, 255, 0.02);
+
+    /* Token colors — bright on dark backgrounds */
+    --token-anchor: #ff6b9d;
+    --token-group: #c084fc;
+    --token-class: #60d8e8;
+    --token-quant: #fcd34d;
+    --token-literal: #86efac;
+    --token-special: #fb923c;
+    --token-flag: #a5b4fc;
+
+    /* Code preview — dark theme */
+    --code-bg: #0b1220;
+    --code-fg: #e2eaf2;
+    --code-border: #1e293b;
+    --code-shadow: 0 4px 14px -8px rgba(124, 106, 247, 0.45);
+    --code-kw: #c084fc;
+    --code-str: #86efac;
+    --code-cmt: #64748b;
+    --code-num: #fcd34d;
+    --code-fn: #60a5fa;
+    --code-typ: #38bdf8;
+    --code-re: #fb923c;
+    --code-pun: #94a3b8;
+    --code-op: #f472b6;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ThemeToggle sets data-theme on <html> — overrides OS preference */
+html[data-theme="dark"] {
+  --bg: #080c10;
+  --surface: #0e1318;
+  --surface2: #141b22;
+  --border: #1e2a35;
+  --border2: #253040;
+  --text: #e2eaf2;
+  --muted: #8aa3b8;
+  --muted2: #5a7080;
+
+  --neon: #00e5ff;
+  --mint: #00ff9d;
+
+  --scanline-opacity: rgba(0, 0, 0, 0.03);
+  --grid-opacity: rgba(0, 229, 255, 0.02);
+
+  --token-anchor: #ff6b9d;
+  --token-group: #c084fc;
+  --token-class: #60d8e8;
+  --token-quant: #fcd34d;
+  --token-literal: #86efac;
+  --token-special: #fb923c;
+  --token-flag: #a5b4fc;
+
+  /* Code preview — dark theme */
+  --code-bg: #0b1220;
+  --code-fg: #e2eaf2;
+  --code-border: #1e293b;
+  --code-shadow: 0 4px 14px -8px rgba(124, 106, 247, 0.45);
+  --code-kw: #c084fc;
+  --code-str: #86efac;
+  --code-cmt: #64748b;
+  --code-num: #fcd34d;
+  --code-fn: #60a5fa;
+  --code-typ: #38bdf8;
+  --code-re: #fb923c;
+  --code-pun: #94a3b8;
+  --code-op: #f472b6;
 }
+
+html[data-theme="light"] {
+  --bg: #f0f5fb;
+  --surface: #ffffff;
+  --surface2: #e8eff8;
+  --border: #cfdaea;
+  --border2: #b8cad8;
+  --text: #0f1c2a;
+  --muted: #4e6880;
+  --muted2: #9ab0c0;
+
+  --neon: #00b8cc;
+  --mint: #00b866;
+
+  --scanline-opacity: rgba(0, 0, 0, 0.015);
+  --grid-opacity: rgba(0, 100, 180, 0.04);
+
+  --token-anchor: #be185d;
+  --token-group: #7c3aed;
+  --token-class: #0369a1;
+  --token-quant: #b45309;
+  --token-literal: #15803d;
+  --token-special: #c2410c;
+  --token-flag: #4338ca;
+
+  /* Code preview — light theme */
+  --code-bg: #f8fafc;
+  --code-fg: #0f1c2a;
+  --code-border: #cbd5e1;
+  --code-shadow: 0 4px 14px -8px rgba(124, 106, 247, 0.25);
+  --code-kw: #7c3aed;
+  --code-str: #15803d;
+  --code-cmt: #64748b;
+  --code-num: #b45309;
+  --code-fn: #2563eb;
+  --code-typ: #0369a1;
+  --code-re: #c2410c;
+  --code-pun: #475569;
+  --code-op: #be185d;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. Tailwind v4 @theme inline — maps Tailwind utilities to
+      the CSS variables above. "inline" emits var() references
+      in utility rules so the color chain stays dynamic.
+───────────────────────────────────────────────────────────── */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-darkline: var(--border);
+  --color-darkline2: var(--border2);
+  --color-mist: var(--muted);
+  --color-mist2: var(--muted2);
+  --color-frost: var(--text);
+  --color-neon: var(--neon);
+  --color-amethyst: var(--amethyst);
+  --color-mint: var(--mint);
+  --color-coral: var(--coral);
+
+  --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-syne);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. Base element rules — after Tailwind so they win cascade.
+      !important beats Tailwind preflight's background reset.
+───────────────────────────────────────────────────────────── */
+html {
+  background-color: var(--bg) !important;
+}
+
+body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--font-jetbrains, 'JetBrains Mono', monospace) !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. Decorative overlays (scanlines + grid)
+───────────────────────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      var(--scanline-opacity) 2px,
+      var(--scanline-opacity) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-opacity) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-opacity) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. Scrollbar
+───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 3px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. Code preview — colorized syntax tokens for regex library
+───────────────────────────────────────────────────────────── */
+.code-preview {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border: 1px solid var(--code-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), var(--code-shadow);
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.code-preview .tok-kw  { color: var(--code-kw);  font-weight: 600; }
+.code-preview .tok-str { color: var(--code-str); }
+.code-preview .tok-cmt { color: var(--code-cmt); font-style: italic; }
+.code-preview .tok-num { color: var(--code-num); }
+.code-preview .tok-fn  { color: var(--code-fn);  }
+.code-preview .tok-typ { color: var(--code-typ); }
+.code-preview .tok-re  { color: var(--code-re);  }
+.code-preview .tok-pun { color: var(--code-pun); }
+.code-preview .tok-op  { color: var(--code-op);  }
