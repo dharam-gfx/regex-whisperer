@@ -12,7 +12,7 @@ interface PanelProps {
 
 const DOT_COLORS = ['#ff6b9d', '#00e5ff', '#00ff9d'] as const;
 
-export default function Panel({ title, accentDotColor, children, delay = 0, help }: Readonly<PanelProps>) {
+export default function Panel( { title, accentDotColor, children, delay = 0, help }: Readonly<PanelProps> ) {
   // Use accentDotColor for first dot if provided, else fall back to the chaser palette
   const dots = accentDotColor
     ? [accentDotColor, '#00e5ff', '#00ff9d']
@@ -27,7 +27,7 @@ export default function Panel({ title, accentDotColor, children, delay = 0, help
       whileHover={{ borderColor: 'rgba(0,229,255,0.25)', boxShadow: '0 0 0 1px rgba(0,229,255,0.08)' }}
     >
       <div className="flex items-center gap-2.5 px-4.5 py-3 border-b border-darkline bg-surface2">
-        {dots.map((color, i) => (
+        {dots.map( ( color, i ) => (
           <motion.div
             key={color + i}
             className="w-2 h-2 rounded-full"
@@ -43,7 +43,7 @@ export default function Panel({ title, accentDotColor, children, delay = 0, help
               delay: i * 0.28,
             }}
           />
-        ))}
+        ) )}
         <span className="text-[11px] text-mist tracking-widest uppercase">{title}</span>
         {help && <div className="ml-auto flex items-center">{help}</div>}
       </div>

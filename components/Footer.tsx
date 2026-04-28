@@ -40,7 +40,7 @@ export default function Footer() {
 
                 {/* Stats strip */}
                 <div className="grid grid-cols-4 gap-2 sm:gap-4 mb-8 pb-6 border-b border-darkline">
-                    {STATS.map((s) => (
+                    {STATS.map( ( s ) => (
                         <div key={s.label} className="flex flex-col items-center sm:items-start">
                             <span className="text-frost font-display font-extrabold text-[20px] sm:text-[24px] leading-none">
                                 {s.value}
@@ -49,7 +49,7 @@ export default function Footer() {
                                 {s.label}
                             </span>
                         </div>
-                    ))}
+                    ) )}
                 </div>
 
                 {/* Main grid */}
@@ -73,15 +73,15 @@ export default function Footer() {
                     {/* Product */}
                     <div className="flex flex-col gap-2">
                         <span className="text-[10px] uppercase tracking-widest text-mist font-mono mb-1">Product</span>
-                        {PRODUCT_LINKS.map((l) => (
+                        {PRODUCT_LINKS.map( ( l ) => (
                             <Link
                                 key={l.href}
                                 href={l.href}
                                 className={
                                     'text-[12.5px] transition-colors font-mono w-fit ' +
-                                    (pathname === l.href
+                                    ( pathname === l.href
                                         ? 'text-neon font-bold'
-                                        : 'text-mist hover:text-neon')
+                                        : 'text-mist hover:text-neon' )
                                 }
                             >
                                 {pathname === l.href && (
@@ -89,21 +89,21 @@ export default function Footer() {
                                 )}
                                 {l.label}
                             </Link>
-                        ))}
+                        ) )}
                     </div>
 
                     {/* Resources */}
                     <div className="flex flex-col gap-2">
                         <span className="text-[10px] uppercase tracking-widest text-mist font-mono mb-1">Resources</span>
-                        {RESOURCE_LINKS.map((l) => (
+                        {RESOURCE_LINKS.map( ( l ) => (
                             <Link
                                 key={l.href}
                                 href={l.href}
                                 className={
                                     'text-[12.5px] transition-colors font-mono w-fit ' +
-                                    (pathname === l.href
+                                    ( pathname === l.href
                                         ? 'text-neon font-bold'
-                                        : 'text-mist hover:text-neon')
+                                        : 'text-mist hover:text-neon' )
                                 }
                             >
                                 {pathname === l.href && (
@@ -111,7 +111,7 @@ export default function Footer() {
                                 )}
                                 {l.label}
                             </Link>
-                        ))}
+                        ) )}
                     </div>
                 </div>
 

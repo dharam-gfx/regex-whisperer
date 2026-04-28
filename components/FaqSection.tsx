@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { FAQS } from '@/lib/constants';
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>( null );
 
-  function toggle(i: number) {
-    setOpenIndex((prev) => (prev === i ? null : i));
+  function toggle( i: number ) {
+    setOpenIndex( ( prev ) => ( prev === i ? null : i ) );
   }
 
   return (
@@ -17,19 +17,19 @@ export default function FaqSection() {
         Frequently Asked Questions
       </h2>
       <div className="flex flex-col gap-2">
-        {FAQS.map((item, i) => {
+        {FAQS.map( ( item, i ) => {
           const isOpen = openIndex === i;
           return (
             <div
               key={item.q}
               className={
                 'bg-surface border rounded-xl overflow-hidden transition-colors duration-200 ' +
-                (isOpen ? 'border-neon/40' : 'border-darkline')
+                ( isOpen ? 'border-neon/40' : 'border-darkline' )
               }
             >
               <button
                 type="button"
-                onClick={() => toggle(i)}
+                onClick={() => toggle( i )}
                 aria-expanded={isOpen}
                 className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer group"
               >
@@ -41,9 +41,9 @@ export default function FaqSection() {
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                   className={
                     'shrink-0 w-5 h-5 rounded-full border flex items-center justify-center text-[14px] leading-none transition-colors duration-200 ' +
-                    (isOpen
+                    ( isOpen
                       ? 'border-neon text-neon'
-                      : 'border-darkline2 text-mist group-hover:border-neon/50 group-hover:text-neon')
+                      : 'border-darkline2 text-mist group-hover:border-neon/50 group-hover:text-neon' )
                   }
                 >
                   +
@@ -68,7 +68,7 @@ export default function FaqSection() {
               </AnimatePresence>
             </div>
           );
-        })}
+        } )}
       </div>
     </section>
   );

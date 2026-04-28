@@ -29,12 +29,12 @@ export default function PromptPanel( {
                         ['Name examples', 'e.g. "like 2026-04-28"'],
                         ['State anchors', 'say "start to end" if you want full-string matching'],
                         ['Mention flags', 'say "case-insensitive" if needed'],
-                    ].map(([k,v])=>(
+                    ].map( ( [k, v] ) => (
                         <div key={k} className="flex flex-col gap-0.5">
                             <span className="text-neon">{k}</span>
                             <span className="text-mist">{v}</span>
                         </div>
-                    ))}
+                    ) )}
                 </div>
                 <p className="text-mist uppercase tracking-wider text-[10px] mb-1">Example prompts</p>
                 <div className="flex flex-col gap-1">
@@ -43,9 +43,9 @@ export default function PromptPanel( {
                         'find all hex color codes like #ff0000',
                         'extract phone numbers with optional country code',
                         'validate a YYYY-MM-DD date from start to end',
-                    ].map((p)=>(
+                    ].map( ( p ) => (
                         <code key={p} className="text-coral text-[11px]">{p}</code>
-                    ))}
+                    ) )}
                 </div>
                 <p className="text-mist text-[10px] mt-3">Tip: press <kbd className="bg-surface2 border border-darkline2 px-1 rounded">Ctrl+Enter</kbd> to generate without leaving the keyboard.</p>
             </HelpTooltip>
